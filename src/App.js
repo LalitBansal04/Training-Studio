@@ -1,24 +1,68 @@
 import logo from './logo.svg';
+import { Outlet } from 'react-router-dom';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 import './App.css';
+import Footer from './components/Footer';
+import Header from './components/Header';
+import { useEffect, useState } from 'react';
+import SummaryApi from './common';
+import Context from './context';
+import { useDispatch } from 'react-redux';
+import { loginRedux } from './store/userSlice';
+import ScrollToTop from './components/ScrollToTop';
+import axios from 'axios';
 
 function App() {
+
+  const dispatch = useDispatch()
+
+
+  // const fetchUserDetails = async () => {
+  //   const dataResponse = await axios.get(SummaryApi.current_user.url, {
+  //     method: SummaryApi.current_user.method,
+  //     credentials: 'include'
+  //   })
+
+  //   const dataApi = await dataResponse.json()
+  //   console.log(dataApi);
+  //   if (dataApi.success) {
+  //     dispatch(loginRedux(dataApi.data))
+  //   }
+  // }
+
+  // useEffect(() => {
+  //   /**user Details */
+  //   fetchUserDetails()
+
+
+  // }, [])
+
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <Context.Provider >
+
+        <Header />
+        <ScrollToTop />
+        <ToastContainer
+          position="top-center"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          style={{ width: 'auto', maxWidth: '500px' }} // Adjust the width of the ToastContainer
+        />
+        <main className='min-h-[calc(100vh-120px)] mt-36 '>
+          <Outlet />
+        </main>
+        <Footer />
+      </Context.Provider>
+    </>
   );
 }
 
